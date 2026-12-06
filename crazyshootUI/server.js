@@ -1,44 +1,32 @@
 const express = require('express');
-
 const cors = require('cors');
+const amz = require('./amz-health');               // ← AJOUT 1
 
 function createServer(onDataReceived) {
   const app = express();
   const port = 3000;
 
-    // Enable CORS
-    app.use(cors());
-
-  // Body parser for JSON
+  app.use(cors());
   app.use(express.json());
 
-  // Example GET endpoint (test)
-  app.get('/api/test', (req, res) => {
-    res.json({ message: 'Server is running!' });
+  amz.attach(app, {                                 // ← AJOUT 2 (avant les routes)
+    game: 'arcade basket',
+    version: require('./package.json').version,
   });
 
-  // POST endpoint to receive data from the external front-end
+  app.get('/api/test', (req, res) => { res.json({ message: 'Server is running!' }); });
+
   app.post('/api/data', (req, res) => {
-    const data = req.body; // { ... }
-
-    // Do something with the data, e.g., store in a database or log it
+    const data = req.body;
     console.log('Received data from external front-end:', data);
-
-        // Call the callback passed in from main.js
-        if (onDataReceived) {
-          onDataReceived(data);
-        }
-
-    // Respond with status or message
-    res.json({ success: true, received: data , config: "ok"});
+    if (onDataReceived) { onDataReceived(data); }
+    res.json({ success: true, received: data, config: 'ok' });
   });
 
-  const IP = "192.168.1.202";  
-
-  // Start the server
-  const serverInstance = app.listen(port, IP,() => {
-    console.log(`Server running at http://${IP}:${port}`);
+  const serverInstance = app.listen(port, '0.0.0.0', () => {   // ← AJOUT 3
+    console.log(`Server running on port ${port}`);
   });
+  amz.attachServer(serverInstance);
 
   return serverInstance;
 }
