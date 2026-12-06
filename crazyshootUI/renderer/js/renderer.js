@@ -40,6 +40,9 @@ port.on('error', function (err) { console.log('Error: ', err.message); })
 
 const parser = port.pipe(new ReadlineParser({ delimiter: '\r\n' }));
 
+/* AMZ — durée d'un tour en secondes, fournie par le portail (15 / 30 / 60). */
+var amzTurnSeconds = 15;
+
 countDom.innerText = amzTurnSeconds;
 currentScoreDom.innerText = '000';
 
@@ -58,8 +61,6 @@ var nbPlayer;
 var numTour = 1;
 var trj = 1;
 
-/* AMZ — durée d'un tour en secondes, fournie par le portail (15 / 30 / 60). */
-var amzTurnSeconds = 60;
 
 
 var scorej1 = 0;
