@@ -40,7 +40,7 @@ port.on('error', function (err) { console.log('Error: ', err.message); })
 
 const parser = port.pipe(new ReadlineParser({ delimiter: '\r\n' }));
 
-countDom.innerText = 60;
+countDom.innerText = amzTurnSeconds;
 currentScoreDom.innerText = '000';
 
 
@@ -57,6 +57,9 @@ var nbPlayer;
 
 var numTour = 1;
 var trj = 1;
+
+/* AMZ — durée d'un tour en secondes, fournie par le portail (15 / 30 / 60). */
+var amzTurnSeconds = 60;
 
 
 var scorej1 = 0;
@@ -156,7 +159,7 @@ parser.on('data', (data) => {
             speech.text = " Gooooooo!!!";
             window.speechSynthesis.speak(speech);
             hideAnimTurn();
-            clock.start();
+            clock.start(amzTurnSeconds);
         }, 7000);
 
     }
@@ -396,6 +399,14 @@ document.addEventListener('DOMContentLoaded', async function () {
 
         console.log(player1, player2, player3, player4);
 
+        /* AMZ — durée d'un tour transmise par le portail (15 / 30 / 60 s).
+           Avant ce correctif, cette valeur n'était jamais lue. */
+        var amzDuration = parseInt(gamedatas.duration, 10);
+        if (isFinite(amzDuration) && amzDuration > 0) {
+            amzTurnSeconds = amzDuration;
+        }
+        if (countDom) { countDom.innerText = amzTurnSeconds; }
+
         gamePlayers[0].pseudo = player1;
         gamePlayers[1].pseudo = player2;
         gamePlayers[2].pseudo = player3;
@@ -455,13 +466,20 @@ let clock = {
 
     start: function (t) {
 
+        /* AMZ — t est désormais une DURÉE EN SECONDES (15 / 30 / 60).
+           Avant ce correctif : « let sec = 60 » et t n'était utilisé que
+           pour le cadran, donc le tour durait toujours 60 s. */
+        clock.stop();
+        let sec = parseInt(t, 10);
+        if (!isFinite(sec) || sec <= 0) {
+            sec = amzTurnSeconds || 60;
+        }
         let pie = 0;
         let num = 0;
-        let min = t ? t : 1;
-        let sec = 60;
+        let min = sec >= 60 ? Math.round(sec / 60) : 0;
         let lop = sec;
 
-        countDom.innerText = 60;
+        countDom.innerText = sec;
 
         if (min > 0) {
             document.querySelector('.count').classList.add('min');
@@ -475,11 +493,8 @@ let clock = {
         clock.interval = setInterval(function () {
             sec = sec - 1;
 
-            if (min > 1) {
-                pie = pie + (100 / (lop / min));
-            } else {
-                pie = pie + (100 / lop);
-            }
+            /* AMZ — le cadran fait 100 % sur la durée totale du tour. */
+            pie = pie + (100 / lop);
 
             if (pie >= 101) {
                 pie = 1;
@@ -780,7 +795,7 @@ async function gestOnePlayerMode() {
 
             hidePlTurn();
             hideAnimTurn();
-            clock.start();
+            clock.start(amzTurnSeconds);
         }
 
     }, 7000);
@@ -806,7 +821,7 @@ async function gestTwoPlayersMode() {
 
             hidePlTurn();
 
-            clock.start();
+            clock.start(amzTurnSeconds);
         }, 7000);
     } else if (trj == 2) {
         /* gamePlayers[1].scores[numTour - 1] = scorej2;
@@ -851,7 +866,7 @@ async function gestTwoPlayersMode() {
 
                 hidePlTurn();
                 hideAnimTurn();
-                clock.start();
+                clock.start(amzTurnSeconds);
             }
 
         }, 7000);
@@ -876,7 +891,7 @@ async function gestThreePlayersMode() {
             document.querySelector('.player_name').innerHTML = gamePlayers[1].pseudo;
             document.querySelector('.current_score').innerText = "000";
             hidePlTurn();
-            clock.start();
+            clock.start(amzTurnSeconds);
         }, 7000);
     } else if (trj == 2) {
         /*gamePlayers[1].scores[numTour - 1] = scorej2;
@@ -890,7 +905,7 @@ async function gestThreePlayersMode() {
             document.querySelector('.td3' + numTour).style.visibility = "visible";
             document.querySelector('.player_name').innerHTML = gamePlayers[2].pseudo;
             document.querySelector('.current_score').innerText = "000";
-            clock.start();
+            clock.start(amzTurnSeconds);
 
 
         }, 7000);
@@ -936,7 +951,7 @@ async function gestThreePlayersMode() {
                 animLottieCDown.stop();
                 hidePlTurn();
                 hideAnimTurn();
-                clock.start();
+                clock.start(amzTurnSeconds);
             }
 
         }, 7000);
@@ -966,7 +981,7 @@ async function gestFourPlayersMode() {
             document.querySelector('.player_name').innerHTML = gamePlayers[1].pseudo;
             document.querySelector('.current_score').innerText = "000";
             hidePlTurn();
-            clock.start();
+            clock.start(amzTurnSeconds);
         }, 7000);
     } else if (trj == 2) {
         /* gamePlayers[1].scores[numTour - 1] = scorej2;
@@ -985,7 +1000,7 @@ async function gestFourPlayersMode() {
 
             hidePlTurn();
 
-            clock.start();
+            clock.start(amzTurnSeconds);
 
 
         }, 7000);
@@ -1003,7 +1018,7 @@ async function gestFourPlayersMode() {
             document.querySelector('.player_name').innerHTML = gamePlayers[3].pseudo;
             document.querySelector('.current_score').innerText = "000";
             hidePlTurn();
-            clock.start();
+            clock.start(amzTurnSeconds);
 
         }, 7000);
     } else if (trj == 4) {
@@ -1047,7 +1062,7 @@ async function gestFourPlayersMode() {
                 animLottieCDown.stop();
                 hidePlTurn();
                 hideAnimTurn();
-                clock.start();
+                clock.start(amzTurnSeconds);
             }
 
         }, 7000);
