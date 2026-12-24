@@ -8,7 +8,7 @@
 
 
 
-#define NUM_LEDS 420  // number of led present in your strip
+#define NUM_LEDS 20  // number of led present in your strip
 #define DATA_PIN 8    // digital pin of your arduino
 
 CRGB leds[NUM_LEDS];
@@ -39,6 +39,7 @@ void setup() {
     leds[dot] = CRGB::Green;
     //leds[dot] = CRGB::Purple;
   }
+  //FastLED.setBrightness(200);
   FastLED.show();
 
   digitalWrite(LED1,HIGH);
@@ -117,9 +118,14 @@ void loop() {
     while (digitalRead(btnStart) == LOW) { /* do nothing */
     }
     //digitalWrite(LED1, HIGH);
-    for (int dot = 0; dot < NUM_LEDS; dot++) {
-      leds[dot] = CRGB::Blue;
-      FastLED.show();
+    //for (int dot = 0; dot < NUM_LEDS; dot++) {
+    for (int dot = 0; dot < 10; dot++) {
+     /*leds[dot] = CRGB::Blue;
+      FastLED.show();*/
+  digitalWrite(LED1, HIGH);
+   delay(200);
+  digitalWrite(LED1, LOW);
+
     }
     delay(400);
 
