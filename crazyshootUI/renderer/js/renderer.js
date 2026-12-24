@@ -28,7 +28,7 @@ body.classList.add("nocursor");
   });*/
 
 const port = new SerialPort({
-    path: 'COM4', //EDIT AS NEEDED
+    path: 'COM19', //EDIT AS NEEDED
     baudRate: 115200, //EDIT AS NEEDED
     dataBits: 8,
     parity: 'none',
@@ -41,7 +41,7 @@ port.on('error', function (err) { console.log('Error: ', err.message); })
 const parser = port.pipe(new ReadlineParser({ delimiter: '\r\n' }));
 
 /* AMZ — durée d'un tour en secondes, fournie par le portail (15 / 30 / 60). */
-var amzTurnSeconds = 15;
+var amzTurnSeconds = 60;
 
 countDom.innerText = amzTurnSeconds;
 currentScoreDom.innerText = '000';
@@ -282,6 +282,8 @@ parser.on('data', (data) => {
         setTimeout(() => {
             if (trj == 1) {
                 scorej1++;
+                    speech.text = "GOAL";
+                    window.speechSynthesis.speak(speech);
                 currentScoreDom.innerText = padNumber(scorej1, 3);
                 gamePlayers[0].scores[numTour - 1] = scorej1;
                 document.querySelector('.td1' + numTour).innerText = padNumber(scorej1, 3);
@@ -335,6 +337,9 @@ parser.on('data', (data) => {
                 }*/
             } else if (trj == 2) {
                 scorej2++;
+                                    speech.text = "GOAL";
+                    window.speechSynthesis.speak(speech);
+
                 currentScoreDom.innerText = padNumber(scorej2, 3);
                 gamePlayers[1].scores[numTour - 1] = scorej2;
                 document.querySelector('.td2' + numTour).innerText = padNumber(scorej2, 3);
@@ -344,6 +349,9 @@ parser.on('data', (data) => {
 
             } else if (trj == 3) {
                 scorej3++;
+                                    speech.text = "GOAL";
+                    window.speechSynthesis.speak(speech);
+
                 currentScoreDom.innerText = padNumber(scorej3, 3);
                 gamePlayers[2].scores[numTour - 1] = scorej3;
                 document.querySelector('.td3' + numTour).innerText = padNumber(scorej3, 3);
@@ -352,6 +360,9 @@ parser.on('data', (data) => {
                 gamePlayers[1].sumscore = somme;
             } else if (trj == 4) {
                 scorej4++;
+                                    speech.text = "GOAL";
+                    window.speechSynthesis.speak(speech);
+
                 currentScoreDom.innerText = padNumber(scorej4, 3);
                 gamePlayers[3].scores[numTour - 1] = scorej4;
                 document.querySelector('.td4' + numTour).innerText = padNumber(scorej4, 3);
