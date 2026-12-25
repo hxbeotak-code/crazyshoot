@@ -228,10 +228,28 @@ autoplay
 
   </div>
 
+  <!-- AMZ — écran du MODE GRAND ÉVÉNEMENT (masqué en mode normal) -->
+  <div id="amz-event" class="amz-event" hidden>
+    <div class="amz-event__panel">
+      <div class="amz-event__tag">AMZ &middot; MODE GRAND ÉVÉNEMENT</div>
+      <div class="amz-event__title" id="amz-event-title">MODE GRAND ÉVÉNEMENT</div>
+      <div class="amz-event__count" id="amz-event-count">2</div>
+      <div class="amz-event__unit" id="amz-event-unit">JOUEURS</div>
+      <div class="amz-event__hint" id="amz-event-hint">Appuyez sur JOUEURS pour choisir</div>
+      <div class="amz-event__buttons">
+        <span class="amz-event__btn is-on" id="amz-event-btn-players">JOUEURS</span>
+        <span class="amz-event__btn is-off" id="amz-event-btn-start">START</span>
+      </div>
+      <div class="amz-event__turn" id="amz-event-turn">TOUR : 30 S</div>
+    </div>
+  </div>
+
   <script src="../apiService.js"></script>
   <script src="lottieplayer.js"></script>
   <script type="text/javascript" src="js/text-to-speech.js"></script>
   <script src="js/code.js"></script>
+  <!-- AMZ — module du mode grand événement (exposé sur window.amzEventMachine) -->
+  <script src="js/amz-event-machine.js"></script>
   <script src="js/renderer.js"></script>
 </body>
 

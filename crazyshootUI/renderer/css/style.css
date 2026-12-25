@@ -955,3 +955,123 @@ table {
 
 .bcklottieCDown.show { transform: translateX(0%) rotateZ(0deg); opacity: 1; } /* roll */
 #lottiecdown.show { transform: translateX(0%) rotateZ(0deg); opacity: 1; } /* roll */
+
+/* =====================================================================
+   AMZ — MODE GRAND ÉVÉNEMENT
+   Écran de choix du nombre de joueurs, piloté par les deux boutons de
+   l'Arduino. Masqué (attribut hidden) tant que le mode n'est pas actif.
+   Polices : celles de l'application (Veneer, comme les noms de joueurs et
+   les scores), et aucun numéro de broche à l'écran.
+   ===================================================================== */
+.amz-event {
+    position: fixed;
+    inset: 0;
+    z-index: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 50% 42%, rgba(93, 6, 255, .38), rgba(0, 0, 0, .84) 72%);
+    pointer-events: none;
+}
+
+.amz-event[hidden] {
+    display: none;
+}
+
+.amz-event,
+.amz-event * {
+    font-family: 'Veneer-Regular', sans-serif;
+}
+
+.amz-event__panel {
+    text-align: center;
+    padding: 2.2vw 3.4vw 2vw;
+    border: .16vw solid #FF5C00;
+    border-radius: 1.1vw;
+    background: rgba(6, 10, 24, .92);
+    box-shadow: 0 0 3.2vw rgba(255, 92, 0, .32), inset 0 0 2vw rgba(124, 157, 255, .12);
+    min-width: 44vw;
+}
+
+.amz-event__tag {
+    font-size: 1.15vw;
+    letter-spacing: .22em;
+    color: #7C9DFF;
+    text-transform: uppercase;
+}
+
+.amz-event__title {
+    font-size: 2.9vw;
+    line-height: 1.1;
+    margin-top: .6vw;
+    color: #ffffff;
+    text-shadow: 0 0 1.4vw rgba(255, 92, 0, .55);
+    text-transform: uppercase;
+}
+
+.amz-event__count {
+    font-size: 13vw;
+    margin-top: .4vw;
+    line-height: .95;
+    color: #2EE6A8;
+    text-shadow: 0 0 2.6vw rgba(46, 230, 168, .55);
+}
+
+.amz-event__unit {
+    font-size: 2.2vw;
+    letter-spacing: .12em;
+    color: #ffffff;
+    text-transform: uppercase;
+}
+
+.amz-event__hint {
+    font-size: 1.7vw;
+    margin-top: .9vw;
+    color: #9fb0c8;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+}
+
+.amz-event__buttons {
+    display: flex;
+    gap: 1.6vw;
+    justify-content: center;
+    margin-top: 1.6vw;
+}
+
+.amz-event__btn {
+    font-size: 1.15vw;
+    letter-spacing: .14em;
+    padding: .7vw 1.4vw;
+    border-radius: .6vw;
+    border: .12vw solid rgba(255, 255, 255, .18);
+    color: #74839a;
+}
+
+.amz-event__btn.is-on {
+    border-color: #2EE6A8;
+    color: #04120c;
+    background: #2EE6A8;
+    box-shadow: 0 0 1.4vw rgba(46, 230, 168, .5);
+}
+
+.amz-event__btn.is-off {
+    opacity: .45;
+}
+
+.amz-event__turn {
+    margin-top: 1.3vw;
+    font-size: 1.25vw;
+    letter-spacing: .16em;
+    color: #FF5C00;
+}
+
+/* Après une partie : le panneau passe en bleu « fin de partie » */
+.amz-event.is-ended .amz-event__panel {
+    border-color: #7C9DFF;
+    box-shadow: 0 0 3.2vw rgba(124, 157, 255, .32);
+}
+
+.amz-event.is-ended .amz-event__count {
+    color: #7C9DFF;
+}

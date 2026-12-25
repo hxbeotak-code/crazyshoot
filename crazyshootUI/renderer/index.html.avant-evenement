@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'"> -->
+  <link rel="stylesheet" href="css/style.css" />
+
+    <!--<script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>-->
+ 
+
+
+  <title>Crazi shoot</title>
+</head>
+
+<body id="body">
+  <div class="lotticurrentWinner">
+      <lottie-player
+    src="assets/lottifiles/currentP3.json"
+    background="transparent"
+    speed="1"
+    style=" width: 100%;height: 100% ;"
+    loop
+    autoplay
+  ></lottie-player>
+  </div>
+
+  <div class="lotticurrentSC">
+    <lottie-player
+  src="assets/lottifiles/goalanim1.json"
+  background="transparent"
+  speed="1"
+  style=" width: 100%;height: 100% ;"
+  loop
+  autoplay
+></lottie-player>
+</div>
+
+
+<div id="lottidunkOK">
+<lottie-player
+  id="lottiedunkok"
+src="assets/lottifiles/dunkokorig.json"
+background="transparent"
+speed="0.8"
+style=" width: 100%;height: 100% ;  border: none; object-fit: cover;"
+loop
+autoplay
+></lottie-player> 
+</div>
+
+
+  <div class="home">
+    <video autoplay muted loop>
+         <source src="assets/videos/basket_9.mp4" type="video/mp4" />
+     <!-- <source src="assets/videos/bckg2.mp4" type="video/mp4" /> -->
+    </video>
+
+    <div class="overlay"></div>
+    <div class="timer-wrapper"></div>
+    <div class="home-content">
+
+      <table class="zigzag">
+<!--         <colgroup>
+          <col span="1">
+          <col span="4" style="visibility: collapse">
+        </colgroup> -->
+
+        <thead>
+
+       
+          <tr>
+            <th class="header">Players</th>
+            <th class="header">1</th>
+            <th class="header">2</th>
+            <th class="header">3</th>
+            <th class="header">4</th>
+            <th class="header">5</th>
+            <th class="header">Total</th>
+          </tr>
+        </thead>
+        <tbody class="tableBody">
+        <!--  <tr>
+            <td>Player1</td>
+            <td>000</td>
+            <td>000</td>
+            <td>000</td>
+            <td>000</td>
+            <td>000</td>
+            <td>000</td>
+          </tr>
+          <tr>-->
+            <!-- <td>&nbsp;Bobby&nbsp;</td> -->
+          <!--  <td>Player2</td>
+            <td>000</td>
+            <td>000</td>
+            <td>000</td>
+            <td>000</td>
+            <td>000</td>
+            <td>000</td>
+          </tr>
+          <tr>-->
+            <!-- <td>&nbsp;&nbsp;Gary&nbsp;&nbsp;</td> -->
+           <!--  <td>Player3</td>
+            <td>000</td>
+            <td>000</td>
+            <td>000</td>
+            <td>000</td>
+            <td>000</td>
+            <td>000</td>
+          </tr>-->
+         <!-- <tr>
+            <td>Player4</td>
+            <td>000</td>
+            <td>000</td>
+            <td>000</td>
+            <td>000</td>
+            <td>000</td>
+            <td>000</td>
+          </tr>-->
+         
+        </tbody>
+      </table>
+    </div>
+
+
+
+  </div>
+
+  <div class="clock-content">
+    <div class="clock-wrap">
+      <div class="clock pro-0">
+        <span class="count"></span>
+      </div>
+
+      
+    <div class="current-player">
+     <!-- <img src="assets/images/carro.png" /> -->
+     <div class="player_name">AMZ</div>
+    </div>
+
+    <div class="score">
+      <!-- <img src="assets/images/carro.png" /> -->
+      <div class="current_score"></div>
+     </div>
+    </div>
+    <!--     <div class="action">
+        <div class="input">
+            <input class="input-num" type="number" min="1" placeholder="Enter Minute"><input data-action="start" class="input-btn" type="button" value="Start">
+        </div>
+    </div> -->
+
+
+  </div>
+
+  <div class="lotticurrentSC2">
+    <lottie-player
+    id="bonusanim"
+    src="assets/lottifiles/goalanim4.json"
+    background="transparent"
+    speed="1"
+    style=" width: 100%;height: 100% ;"
+    loop
+    autoplay
+  ></lottie-player>
+  <div class="bonus">
+    +5
+  </div>
+  </div>
+
+
+  <div class="bonus">
+    +5
+  </div>
+  
+  <div id="lottiecdown" class="anim0">
+
+  </div>
+  <div class="bcklottieCDown anim">
+  <span class="plname">ELO</span>
+  </div>
+
+  <div class="middle-line">
+    <div class="pulsating-rang1"></div>
+    <div class="pulsating-rang2"></div>
+    <div class="pulsating-rang3"></div>
+    <div class="pulsating-rang4"></div>
+  </div>
+
+
+  <div class="middle-line2">
+    <div class="pulsrk pulsating-rangx1" data-text=""></div>
+    <div class="pulsrk pulsating-rangx2" data-text=""></div>
+    <div class="pulsrk pulsating-rangx3" data-text=""></div>
+    <div class="pulsrk pulsating-rangx4" data-text=""></div>
+  </div>
+
+  <div class="ranktop">
+    <div class="linescore1">
+     <div class="vcline1"></div>
+     <div class="scline1"></div>
+    </div>
+
+    <div class="linescore2">
+      <div class="vcline2"></div>
+      <div class="scline2"></div>
+     </div>
+
+     <div class="linescore3">
+      <div class="vcline3"></div>
+      <div class="scline3"></div>
+     </div>
+
+     <div class="linescore4">
+      <div class="vcline4"></div>
+      <div class="scline4"></div>
+     </div>
+
+     <div class="topfour">TOP4</div>
+
+  </div>
+
+ 
+
+
+  <div id="lottiegameover">
+
+  </div>
+
+  <script src="../apiService.js"></script>
+  <script src="lottieplayer.js"></script>
+  <script type="text/javascript" src="js/text-to-speech.js"></script>
+  <script src="js/code.js"></script>
+  <script src="js/renderer.js"></script>
+</body>
+
+</html>
